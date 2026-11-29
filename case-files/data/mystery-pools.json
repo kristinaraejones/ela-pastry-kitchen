@@ -1,0 +1,32 @@
+{
+  "suspects": [
+    { "id": "kenley", "name": "Chef Kenley", "role": "Executive Chef", "quirk": "Can tell if pasta is ready just by listening to it boil.", "color": "#a8321f" },
+    { "id": "adelyn", "name": "Sous Chef Adelyn", "role": "Sous Chef", "quirk": "Knows where every spoon in the kitchen is at all times.", "color": "#2f6b6b" },
+    { "id": "kristi", "name": "Pastry Chef Kristi", "role": "Pastry Chef", "quirk": "Never measures vanilla. Ever. On purpose.", "color": "#a8416f" },
+    { "id": "andrew", "name": "Grill Master Andrew", "role": "Grill Master", "quirk": "Insists the grill tells him when things are done.", "color": "#86561a" },
+    { "id": "gordan", "name": "Gordon Ramsay", "role": "Visiting Judge", "quirk": "Tastes every plate before it leaves the pass.", "color": "#2c4a7c" },
+    { "id": "nisha", "name": "Nisha Vora", "role": "Guest Chef", "quirk": "Always carries a secret spice blend in her apron.", "color": "#5a7a26" },
+    { "id": "justin", "name": "JustinCooksGood", "role": "Food Blogger", "quirk": "Films everything. Even the dish pit.", "color": "#6a4a8f" },
+    { "id": "chloe", "name": "Chloe Coscarelli", "role": "Cookbook Author", "quirk": "Taking notes for her next cookbook. Always.", "color": "#b8501f" }
+  ],
+  "rooms": [
+    { "id": "walkin", "name": "Walk-In Cooler" },
+    { "id": "prep", "name": "Prep Kitchen" },
+    { "id": "pastry", "name": "Pastry Lab" },
+    { "id": "garden", "name": "Herb Garden" },
+    { "id": "dining", "name": "Dining Room" },
+    { "id": "office", "name": "Chef's Office" },
+    { "id": "cellar", "name": "Mocktail Bar" },
+    { "id": "patio", "name": "Rooftop Patio" }
+  ],
+  "objects": [
+    { "id": "ladle", "name": "Golden Ladle" },
+    { "id": "salt", "name": "Salt Cellar" },
+    { "id": "knife", "name": "Chef's Knife" },
+    { "id": "recipe", "name": "Secret Recipe Card" },
+    { "id": "sauce", "name": "Caramel Sauce" },
+    { "id": "ledger", "name": "Ledger" },
+    { "id": "rollingpin", "name": "Rolling Pin" },
+    { "id": "ticket", "name": "Order Ticket" }
+  ]
+}

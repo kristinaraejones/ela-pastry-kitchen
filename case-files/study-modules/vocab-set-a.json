@@ -1,0 +1,77 @@
+{
+  "moduleId": "vocab-set-a",
+  "displayName": "Vocabulary — Set A",
+  "subject": "vocabulary",
+  "active": true,
+  "items": [
+    {
+      "id": "va-01",
+      "prompt": "meticulous",
+      "type": "multiple-choice",
+      "question": "What does this word mean?",
+      "correct": "showing great attention to detail; extremely careful and precise",
+      "distractors": [
+        "easily influenced or fooled",
+        "loud and boastful",
+        "difficult to understand on purpose"
+      ],
+      "hint": "Root: Latin metus (fear) — ironically now means 'extremely careful'",
+      "blank": "The ________ baker weighed every sprinkle before decorating the cake.",
+      "opp": { "answer": "careless", "others": ["precise", "thorough", "patient"] },
+      "usage": {
+        "right": "She was meticulous about labeling every jar in the pantry.",
+        "wrong": [
+          "The meticulous soup was too salty to eat.",
+          "He ran meticulous to catch the bus.",
+          "Please pass the meticulous so I can stir the sauce."
+        ]
+      }
+    },
+    {
+      "id": "va-02",
+      "prompt": "candid",
+      "type": "multiple-choice",
+      "question": "What does this word mean?",
+      "correct": "truthful and straightforward; frank",
+      "distractors": [
+        "sneaky and dishonest",
+        "overly formal",
+        "easily frightened"
+      ],
+      "hint": "From Latin candidus, 'white' or 'shining' — honesty as clarity",
+      "blank": "Grandma gave a ________ review of the soup: \"Too salty, but I still love you.\"",
+      "opp": { "answer": "deceptive", "others": ["frank", "honest", "blunt"] },
+      "usage": {
+        "right": "Please be candid and tell me if the cake came out dry.",
+        "wrong": [
+          "The candid pancakes were stacked high on the plate.",
+          "She candid the carrots into tiny cubes.",
+          "We rode a candid all the way to the market."
+        ]
+      }
+    },
+    {
+      "id": "va-03",
+      "prompt": "resilient",
+      "type": "multiple-choice",
+      "question": "What does this word mean?",
+      "correct": "able to recover quickly from difficulties; tough",
+      "distractors": [
+        "quick to give up",
+        "unusually quiet",
+        "prone to mistakes"
+      ],
+      "hint": "Think of a rubber band bouncing back into shape",
+      "blank": "The ________ little basil plant bounced back after the frost.",
+      "opp": { "answer": "fragile", "others": ["tough", "sturdy", "hardy"] },
+      "usage": {
+        "right": "The resilient team kept cooking even after the power went out.",
+        "wrong": [
+          "He poured resilient all over his waffles.",
+          "The resilient was too loud to hear over the mixer.",
+          "She resiliented the dough into a smooth ball."
+        ]
+      }
+    }
+  ]
+}

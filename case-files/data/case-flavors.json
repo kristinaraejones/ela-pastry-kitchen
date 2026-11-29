@@ -1,0 +1,48 @@
+{
+  "flavors": [
+    {
+      "title": "Trouble in the Kitchen",
+      "intro": "Something's gone missing from Root & Bloom, and the whole staff is buzzing about it. Time to find out what really happened."
+    },
+    {
+      "title": "A Very Strange Night",
+      "intro": "Nobody's talking, but everyone has a theory. Ask around, gather clues, and get to the bottom of it."
+    },
+    {
+      "title": "Recipe for Trouble",
+      "intro": "The restaurant is in an uproar. Something was taken, someone knows something, and it's up to you to figure out who."
+    },
+    {
+      "title": "The Great Root & Bloom Mystery",
+      "intro": "A hush falls over the kitchen whenever you walk by. Something happened here last night — and you're going to find out what."
+    },
+    {
+      "title": "Case of the Missing Something",
+      "intro": "Nobody will say what's missing, where it went, or who's responsible. Lucky for the restaurant, you're on the case."
+    },
+    {
+      "title": "Kitchen Confidential",
+      "intro": "Whispers, alibis, and a whole lot of suspicious behavior. Something happened at Root & Bloom, and the truth is out there."
+    },
+    {
+      "title": "The Midnight Mix-Up",
+      "intro": "By morning, something was missing and nobody had answers. Time to start asking the right questions."
+    },
+    {
+      "title": "Behind the Swinging Door",
+      "intro": "Something strange happened in the kitchen last night, and everyone's acting a little too calm about it."
+    }
+  ],
+  "motives": [
+    "wanted to win tomorrow's bake-off no matter what",
+    "were tired of never getting to taste the specials first",
+    "wanted to surprise the whole staff with a secret new dish",
+    "were sure it would bring them good luck at the big tasting",
+    "thought it was theirs all along and wanted it back",
+    "planned to copy the recipe for their own restaurant",
+    "wanted to prove they could run the kitchen better than anyone",
+    "were trying to hide a very burnt batch of cookies",
+    "needed it for a midnight snack experiment that went wrong",
+    "wanted everyone to finally notice how hard they work"
+  ]
+}

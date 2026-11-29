@@ -1,0 +1,40 @@
+{
+  "recipes": [
+    {
+      "id": "veggie-stirfry",
+      "name": "Garden Veggie Stir-Fry",
+      "steps": [
+        "Wash and chop the vegetables into bite-sized pieces.",
+        "Heat oil in a wok over medium-high heat.",
+        "Add garlic and ginger, and stir until fragrant.",
+        "Add the vegetables and stir-fry until crisp-tender.",
+        "Pour in the sauce and toss to coat everything evenly.",
+        "Serve hot over steamed rice."
+      ]
+    },
+    {
+      "id": "lentil-soup",
+      "name": "Hearty Lentil Soup",
+      "steps": [
+        "Rinse the dried lentils under cold water.",
+        "Saute the onion, carrot, and celery until softened.",
+        "Stir in garlic and spices and cook for one minute.",
+        "Add the lentils and vegetable broth.",
+        "Simmer until the lentils are tender.",
+        "Season to taste and ladle into bowls."
+      ]
+    },
+    {
+      "id": "caprese-flatbread",
+      "name": "Caprese Flatbread",
+      "steps": [
+        "Preheat the oven and place the flatbread on a baking sheet.",
+        "Spread a thin layer of olive oil and crushed garlic over the bread.",
+        "Layer on sliced tomatoes and fresh mozzarella.",
+        "Bake until the cheese is melted and bubbly.",
+        "Scatter fresh basil leaves over the top.",
+        "Slice and serve warm."
+      ]
+    }
+  ]
+}

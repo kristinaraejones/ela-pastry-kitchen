@@ -1,0 +1,12 @@
+{
+  "name": "root-and-bloom-case-files",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A replayable Clue-style deduction game powered by study modules.",
+  "scripts": {
+    "simulate": "node phase1-simulate.js",
+    "start": "node server.js",
+    "test": "node --test engine/*.test.js"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d3328" />
+    <title>Root &amp; Bloom: Case Files</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Limelight&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a id="backToKitchen" href="https://kristinaraejones.github.io/ela-pastry-kitchen/beta.html">&larr; Back to my kitchen</a>
+    <div id="app"></div>
+    <style>
+      #backToKitchen {
+        position: fixed; left: 8px; bottom: 8px; z-index: 9999; opacity: 0.92;
+        padding: 6px 12px; border-radius: 999px; text-decoration: none;
+        font: 700 13px "Source Serif 4", Georgia, serif;
+        background: #f4ecd8; color: #1d3328; border: 2px solid #1d3328;
+      }
+      body { padding-bottom: 3.5rem; }
+      #backToKitchen:hover { background: #fff; }
+    </style>
+    <script>
+      // The kitchen app passes its own address when it opens this game (?kitchen=...);
+      // remember it so the button still works after a reload of the game.
+      (function () {
+        var KEY = "caseFilesKitchenUrl", OK = /^https:\/\/kristinaraejones\.github\.io\/ela-pastry-kitchen\//;
+        try {
+          var p = new URLSearchParams(location.search).get("kitchen");
+          if (p && OK.test(p)) localStorage.setItem(KEY, p);
+          var saved = localStorage.getItem(KEY);
+          if (saved && OK.test(saved)) document.getElementById("backToKitchen").href = saved;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

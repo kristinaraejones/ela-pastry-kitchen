@@ -1,0 +1,44 @@
+{
+  "moduleId": "spelling-week-1",
+  "displayName": "Spelling — Week 1",
+  "subject": "spelling",
+  "active": true,
+  "items": [
+    {
+      "id": "sp-01-01",
+      "prompt": "accurate",
+      "type": "dictation",
+      "question": "Type the word you hear.",
+      "correct": "accurate",
+      "audioText": "accurate. The chef measured an accurate amount of salt.",
+      "hint": "Assimilated prefix: ad- becomes ac- before a c"
+    },
+    {
+      "id": "sp-01-02",
+      "prompt": "restaurant",
+      "type": "dictation",
+      "question": "Type the word you hear.",
+      "correct": "restaurant",
+      "audioText": "restaurant. The restaurant was busy on Friday night.",
+      "hint": "From French — the silent letters trip people up: r-e-s-t-a-u-r-a-n-t"
+    },
+    {
+      "id": "sp-01-03",
+      "prompt": "garnish",
+      "type": "dictation",
+      "question": "Type the word you hear.",
+      "correct": "garnish",
+      "audioText": "garnish. She added a sprig of mint as a garnish.",
+      "hint": "Ends in -ish, not -ich"
+    },
+    {
+      "id": "sp-01-04",
+      "prompt": "delicious",
+      "type": "dictation",
+      "question": "Type the word you hear.",
+      "correct": "delicious",
+      "audioText": "delicious. The soup smelled delicious.",
+      "hint": "-cious ending, like 'suspicious' and 'precious'"
+    }
+  ]
+}

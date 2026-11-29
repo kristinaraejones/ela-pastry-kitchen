@@ -1,0 +1,54 @@
+{
+  "moduleId": "vocab-set-b",
+  "displayName": "Vocabulary — Set B",
+  "subject": "vocabulary",
+  "active": false,
+  "items": [
+    {
+      "id": "vb-01",
+      "prompt": "ambiguous",
+      "type": "multiple-choice",
+      "question": "What does this word mean?",
+      "correct": "open to more than one interpretation; unclear",
+      "distractors": [
+        "extremely obvious",
+        "unusually large",
+        "carefully organized"
+      ],
+      "hint": "Latin ambi- (both ways) + agere (to drive) — pulled in two directions",
+      "blank": "The note just said \"Meet me by the thing,\" which was far too ________ to help.",
+      "opp": { "answer": "clear", "others": ["vague", "unclear", "puzzling"] },
+      "usage": {
+        "right": "The ambiguous clue could point to two different suspects.",
+        "wrong": [
+          "He ate an ambiguous with syrup for breakfast.",
+          "The ambiguous scurried across the kitchen floor.",
+          "Please ambiguous the oven to 350 degrees."
+        ]
+      }
+    },
+    {
+      "id": "vb-02",
+      "prompt": "diligent",
+      "type": "multiple-choice",
+      "question": "What does this word mean?",
+      "correct": "showing steady, careful effort; hardworking",
+      "distractors": [
+        "careless and quick",
+        "unusually talkative",
+        "easily distracted"
+      ],
+      "hint": "From Latin diligere, 'to value highly' — effort born from caring",
+      "blank": "The ________ dishwasher scrubbed every single pot until it sparkled.",
+      "opp": { "answer": "lazy", "others": ["hardworking", "careful", "steady"] },
+      "usage": {
+        "right": "A diligent detective checks every clue twice.",
+        "wrong": [
+          "The diligent melted in the hot afternoon sun.",
+          "She diligented the salad with a wooden fork.",
+          "We planted a row of diligents in the herb garden."
+        ]
+      }
+    }
+  ]
+}

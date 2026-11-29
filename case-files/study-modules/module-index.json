@@ -1,0 +1,4 @@
+{
+  "modules": ["vocab-set-a.json", "vocab-set-b.json", "spelling-week-1.json", "spelling-week-2.json"],
+  "subjectShares": { "vocabulary": 0.4 }
+}
