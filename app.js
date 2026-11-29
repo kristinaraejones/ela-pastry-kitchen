@@ -987,7 +987,7 @@ function injectCaseFilesTasks(tasks, student) {
       out.push({
         id: `casefiles_w${week}`, type: "external", week_number: week,
         label: "Play Vocab Case Files",
-        url: "https://root-and-bloom-case-files.vercel.app",
+        url: "https://kristinaraejones.github.io/ela-pastry-kitchen/case-files/",
         linkText: "Open Vocab Case Files",
         note: "Opens in a new tab. Works offline once you've loaded it there at least once."
       });
