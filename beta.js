@@ -99,7 +99,7 @@ function bkTitle(str) { return String(str == null ? "" : str).replace(/(^|[\s(�
 function bkAttr(str) { return String(str == null ? "" : str).replace(/'/g, "\\'"); }
 
 function bkPill(kind, text, icon) {
-  return `<span class="bk-pill bk-pill-${kind}">${icon ? bkIcon(icon, 15) : ""}${text}</span>`;
+  return `<span class="bk-pill bk-pill-${kind}">${icon ? bkIcon(icon, 15) : ""}${escHtml(text)}</span>`;
 }
 
 // ---------- Open a specific task from the Chef's notes ----------
@@ -263,8 +263,8 @@ function bkQueueHTML() {
     <div class="bk-q-group"><div class="bk-q-head">Sent back · waiting on ${name} · ${sent.length}</div>
       ${sent.length ? sent.map(it => row(it, `<span class="bk-q-ico note">${bkIcon("timer", 17)}</span>`)).join("") : `<div class="bk-q-empty">${bkIcon("check", 16)}Nothing sent back</div>`}</div>
     <div class="bk-q-group"><div class="bk-q-head">Scored in Week ${parentNavWeek}</div>
-      ${auto.length ? auto.slice(0, 4).map(it => row(it, doneIco, `<span class="bk-q-score">${it.s.score}</span>`)).join("") : `<div class="bk-q-empty">Nothing scored yet</div>`}
-      ${auto.length > 4 ? `<details class="bk-q-more"><summary>Show ${auto.length - 4} more</summary>${auto.slice(4).map(it => row(it, doneIco, `<span class="bk-q-score">${it.s.score}</span>`)).join("")}</details>` : ""}</div>`;
+      ${auto.length ? auto.slice(0, 4).map(it => row(it, doneIco, `<span class="bk-q-score">${escHtml(it.s.score)}</span>`)).join("") : `<div class="bk-q-empty">Nothing scored yet</div>`}
+      ${auto.length > 4 ? `<details class="bk-q-more"><summary>Show ${auto.length - 4} more</summary>${auto.slice(4).map(it => row(it, doneIco, `<span class="bk-q-score">${escHtml(it.s.score)}</span>`)).join("")}</details>` : ""}</div>`;
 }
 
 // ---------- Station card (kid view) ----------
@@ -481,7 +481,7 @@ window.render = function render() {
     const burnLog = burnLogCache[currentChild] || [];
     document.getElementById("burnLogList").innerHTML = burnLog.length === 0
       ? `<div class="empty-note">No sections have needed a redo yet.</div>`
-      : burnLog.map(rec => `<div class="review-item"><strong>${rec.station} — ${rec.tag}</strong><div class="meta">${rec.date} · ${rec.reason}</div><div class="submitted-text">${rec.items.join("\n")}</div></div>`).join("");
+      : burnLog.map(rec => `<div class="review-item"><strong>${escHtml(rec.station)} — ${escHtml(rec.tag)}</strong><div class="meta">${escHtml(rec.date)} · ${escHtml(rec.reason)}</div><div class="submitted-text">${escHtml(Array.isArray(rec.items) ? rec.items.join("\n") : rec.items)}</div></div>`).join("");
   }
 
   // Chef's-note read overlay — only way to reach a past week's note without a full

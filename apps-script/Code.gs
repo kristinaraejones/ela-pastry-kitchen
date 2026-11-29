@@ -47,8 +47,23 @@ function sheetToObjects_(sheet) {
   return out;
 }
 
+// Sheets treats any cell value starting with =, +, - or @ as a formula, and
+// setValues()/appendRow() parse it that way whatever the cell's number format
+// is. Text that arrives from the web app is therefore run through plain_()
+// before it is written, so a sent value like "=IMPORTDATA(...)" is stored as
+// literal text instead of running as a formula the next time the Sheet is
+// opened. A leading ' is Sheets' own "this is text" marker. Values that
+// already carry that marker are not given a second one, so repeated saves of
+// the same text can't stack apostrophes up.
+function plain_(v) {
+  if (typeof v !== 'string') return v;
+  var s = v.replace(/^'+(?=[\s\u00a0\ufeff]*[=+\-@]|[\t\r\n])/, '');
+  if (/^[\s\u00a0\ufeff]*[=+\-@]/.test(s) || /^[\t\r\n]/.test(s)) return "'" + s;
+  return s;
+}
+
 function appendRowObject_(sheet, headers, obj) {
-  var row = headers.map(function (h) { return obj[h] !== undefined ? obj[h] : ''; });
+  var row = headers.map(function (h) { return obj[h] !== undefined ? plain_(obj[h]) : ''; });
   sheet.appendRow(row);
 }
 
@@ -71,7 +86,7 @@ function upsertRow_(sheet, keyCols, obj, textCols) {
   var match = rows.find(function (r) {
     return keyCols.every(function (k) { return String(r[k]) === String(obj[k]); });
   });
-  var rowValues = headers.map(function (h) { return obj[h] !== undefined ? obj[h] : ''; });
+  var rowValues = headers.map(function (h) { return obj[h] !== undefined ? plain_(obj[h]) : ''; });
   var targetRow = match ? match._row : sheet.getLastRow() + 1;
   (textCols || []).forEach(function (h) {
     var col = headers.indexOf(h) + 1;

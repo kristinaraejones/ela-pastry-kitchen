@@ -2049,7 +2049,7 @@ function taskHeadHTML(key, t) {
   let cls = "", statusText = "Not started";
   if (s.sentBack && !s.done) { cls = "review"; statusText = "Refired — needs another pass"; }
   else if (s.done && s.needsReview && !s.reviewed) { cls = "review"; statusText = "Awaiting review"; }
-  else if (s.done) { cls = "done"; statusText = s.score ? `Scored ${s.score}` : (s.reviewed ? "Approved" : "Complete"); }
+  else if (s.done) { cls = "done"; statusText = s.score ? `Scored ${escHtml(s.score)}` : (s.reviewed ? "Approved" : "Complete"); }
   return `<div class="task-head ${cls}" onclick="toggleTask('${key}','${t.id}')">
     <div class="dot"></div><span class="label">${t.label}</span>
     <span class="status-text">${statusText}</span>
@@ -2092,18 +2092,18 @@ function taskBodyHTML(key, t) {
         // already means she had to come back through this note to do it.)
         feedbackNote = `<div class="chef-note-flag">
           <div class="chef-note-flag-head">📝 New note from Mom <span class="chef-note-flag-badge">Unread</span></div>
-          <div class="chef-note-flag-text">${s.parentComment}</div>
+          <div class="chef-note-flag-text">${escHtml(s.parentComment)}</div>
           <button class="btn primary" onclick="ackComment('${key}','${t.id}')">I've read this note</button>
         </div>`;
       } else {
-        feedbackNote = `<div class="parent-feedback">📝 ${s.reviewed ? "Feedback from parent:" : "Refired — please revise:"} ${s.parentComment}</div>`;
+        feedbackNote = `<div class="parent-feedback">📝 ${s.reviewed ? "Feedback from parent:" : "Refired — please revise:"} ${escHtml(s.parentComment)}</div>`;
       }
     }
     inner = `${trimReadAloud && key === "reading" ? "" : readAloudButton(promptId, "Read the question to me")}
       <div class="lesson-text" id="${promptId}"><p>${t.prompt}</p></div>
       ${feedbackNote}
       ${key === "reading" && !s.done ? `<div class="because-tip"><b>Remember the "because"!</b> Tell me what the character does or says that shows it. Try: "I know because ___."</div>` : ""}
-      <textarea id="ta-${key}-${t.id}" placeholder="${key === "reading" ? "Type your answer here... (I know because ...)" : "Type your answer here..."}" ${s.done ? "disabled" : ""}>${s.answers.text || ""}</textarea>
+      <textarea id="ta-${key}-${t.id}" placeholder="${key === "reading" ? "Type your answer here... (I know because ...)" : "Type your answer here..."}" ${s.done ? "disabled" : ""}>${escHtml(s.answers.text || "")}</textarea>
       ${s.done ? `<div class="graded-note">Submitted — waiting on parent review.</div>` : `<button class="btn primary" onclick="submitReflection('${key}','${t.id}')">${s.sentBack ? "Refire" : "Submit"}</button>`}
       ${attemptHistoryHTML(t, s, { forStudent: true })}`;
   } else if (t.type === "graded-dictation") {
@@ -2147,7 +2147,7 @@ function taskBodyHTML(key, t) {
         }
       }).join("");
       const allConfirmed = allCorrectionsConfirmed(s.results);
-      inner += `<div class="score-result ${dictationPassed(s) ? "pass" : "retry"}">Scored automatically: ${s.score}${t.dynamic === "reviewPool" ? " — pool updated, mastered words drop out automatically" : ""}. Any missed word — even outside this week's list — has been added to the review file.</div>`;
+      inner += `<div class="score-result ${dictationPassed(s) ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}${t.dynamic === "reviewPool" ? " — pool updated, mastered words drop out automatically" : ""}. Any missed word — even outside this week's list — has been added to the review file.</div>`;
       if (!allConfirmed) {
         inner += `<div class="score-result retry">✏️ Before moving on: retype each missed word above until it's spelled correctly.</div>`;
       }
@@ -2187,7 +2187,7 @@ function taskBodyHTML(key, t) {
           <span class="fluency-icon">${mark ? "✓" : "✗"}</span>
         </div>`;
       }).join("");
-      inner += `<div class="score-result ${(s.answers.fluency ? Object.values(s.answers.fluency).filter(Boolean).length : 0) / t.words.length >= 0.7 ? "pass" : "retry"}">Marked by a grown-up: ${s.score}</div>`;
+      inner += `<div class="score-result ${(s.answers.fluency ? Object.values(s.answers.fluency).filter(Boolean).length : 0) / t.words.length >= 0.7 ? "pass" : "retry"}">Marked by a grown-up: ${escHtml(s.score)}</div>`;
     } else {
       inner += `<div class="lesson-text" style="opacity:.75;font-size:0.78rem;">Read each word out loud. Not sure of one? Tap 🔊 to hear it. When she's read them all, a grown-up marks each one and taps Save.</div>`;
       inner += t.words.map((w, i) => {
@@ -2229,7 +2229,7 @@ function taskBodyHTML(key, t) {
       if (misses.length) {
         inner += `<div class="tag-review">${misses.map(i => `<div class="tag-review-item"><b>${t.sentence[i]}</b> — you said ${s.labels[i] || "nothing"}, it's actually <b>${t.answers[i]}</b>. ${posWhyHTML(t.sentence[i], s.labels[i], t.answers[i], t.explanations[i])}</div>`).join("")}</div>`;
       }
-      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${s.score}</div>`;
+      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {
       const allLabeled = s.labels.every(l => l !== null);
       inner += `<button class="btn primary" ${allLabeled ? "" : "disabled"} onclick="checkPosTagging('${key}','${t.id}')">Check my tagging</button>`;
@@ -2286,7 +2286,7 @@ function taskBodyHTML(key, t) {
         }
       });
       if (reviewLines.length) inner += `<div class="tag-review">${reviewLines.map(l => `<div class="tag-review-item">${l}</div>`).join("")}</div>`;
-      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${s.score}</div>`;
+      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {
       inner += `<div style="display:flex;gap:8px;margin-top:10px;">
         <button class="btn" onclick="clearPhraseSelections('${key}','${t.id}')">Clear</button>
@@ -2329,7 +2329,7 @@ function taskBodyHTML(key, t) {
       if (misses.length) {
         inner += `<div class="tag-review">${misses.map(tg => `<div class="tag-review-item"><b>${t.sentence[tg.index]}</b> — you said ${s.labels[tg.index] || "nothing"}, it's actually <b>${conceptAnswerText(tg, t.options)}</b>. ${conceptWhyHTML(t.sentence[tg.index], s.labels[tg.index], tg, t.options) || tg.explanation || ""}</div>`).join("")}</div>`;
       }
-      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${s.score}</div>`;
+      inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {
       const allLabeled = t.targets.every(tg => s.labels[tg.index] !== undefined && s.labels[tg.index] !== null);
       inner += `<button class="btn primary" ${allLabeled ? "" : "disabled"} onclick="checkConceptCheck('${key}','${t.id}')">Check my answers</button>`;
@@ -2368,7 +2368,7 @@ function taskBodyHTML(key, t) {
     });
     if (s.done) {
       const parts = s.score.split("/");
-      inner += `<div class="score-result ${parts[0] === parts[1] || (parseInt(parts[0]) / parseInt(parts[1])) >= 0.7 ? "pass" : "retry"}">Scored automatically: ${s.score}</div>`;
+      inner += `<div class="score-result ${parts[0] === parts[1] || (parseInt(parts[0]) / parseInt(parts[1])) >= 0.7 ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {
       inner += `<button class="btn primary" onclick="submitMC('${key}','${t.id}')">Submit answers</button>`;
     }
@@ -2397,7 +2397,7 @@ function taskBodyHTML(key, t) {
     }
   }
   if (s.sentBack && !s.done && s.parentComment && t.type !== "reflection") {
-    inner = `<div class="parent-feedback">📝 Sent back — please redo this part: ${s.parentComment}</div>` + inner;
+    inner = `<div class="parent-feedback">📝 Sent back — please redo this part: ${escHtml(s.parentComment)}</div>` + inner;
   }
   if (canStudentRedo(t, s)) {
     inner += `<button class="btn redo-btn" onclick="redoSection('${key}','${t.id}')">🔄 Redo this section to improve it</button>`;
@@ -2557,9 +2557,9 @@ function renderPastTaskReport(key, t, s) {
   if (histHtml && t.type !== "reflection") extra += histHtml;
   if (t.type === "reflection" && histHtml) extra += histHtml + `<div class="attempt-current-label">Latest attempt</div>`;
   if (t.type === "reflection" && s.answers && s.answers.text) {
-    extra += `<div class="submitted-text student-answer">${s.answers.text}</div>`;
+    extra += `<div class="submitted-text student-answer">${escHtml(s.answers.text)}</div>`;
     const lastFb = (s.history || []).length ? (s.history[s.history.length - 1].feedback || "Please take another look and resubmit.") : null;
-    if (s.parentComment && !(lastFb !== null && lastFb === s.parentComment && !s.reviewed)) extra += `<div class="parent-feedback">📝 ${s.parentComment}</div>`;
+    if (s.parentComment && !(lastFb !== null && lastFb === s.parentComment && !s.reviewed)) extra += `<div class="parent-feedback">📝 ${escHtml(s.parentComment)}</div>`;
     extra += gradeEntryHTML(key, t, s);
   }
   if (awaiting) {
@@ -2578,7 +2578,7 @@ function renderPastTaskReport(key, t, s) {
   }
   return `<div class="review-item${awaiting ? " needs-attention" : ""}" id="review-${key}-${t.id}">
     <strong>${t.label}</strong>
-    <div class="meta">${awaiting ? "Submitted by " + CHILD_META[currentChild].name + " — awaiting your review" : statusLabel(s)}${s.score ? " · Scored " + s.score : ""}</div>
+    <div class="meta">${awaiting ? "Submitted by " + CHILD_META[currentChild].name + " — awaiting your review" : statusLabel(s)}${s.score ? " · Scored " + escHtml(s.score) : ""}</div>
     ${extra}
   </div>`;
 }
@@ -3406,8 +3406,8 @@ function render() {
     bank.innerHTML = pool.length === 0
       ? `<div class="empty-note">No missed words logged yet.</div>`
       : `<div class="lesson-text" style="font-size:0.82rem;">
-        <b>Active (${active.length}):</b> ${active.map(p => `${p.word} (missed ${p.timesMissed}×, from ${p.lastSeen})`).join(", ") || "none"}<br>
-        <b>Mastered (${mastered.length}):</b> ${mastered.map(p => p.word).join(", ") || "none"}
+        <b>Active (${active.length}):</b> ${active.map(p => `${escHtml(p.word)} (missed ${escHtml(p.timesMissed)}×, from ${escHtml(p.lastSeen)})`).join(", ") || "none"}<br>
+        <b>Mastered (${mastered.length}):</b> ${mastered.map(p => escHtml(p.word)).join(", ") || "none"}
       </div>`;
 
     const burnLog = burnLogCache[currentChild] || [];
@@ -3416,9 +3416,9 @@ function render() {
       ? `<div class="empty-note">No sections have needed a redo yet.</div>`
       : burnLog.map(rec => `
         <div class="review-item">
-          <strong>${rec.station} — ${rec.tag}</strong>
-          <div class="meta">${rec.date} · ${rec.reason}</div>
-          <div class="submitted-text">${rec.items.join("\n")}</div>
+          <strong>${escHtml(rec.station)} — ${escHtml(rec.tag)}</strong>
+          <div class="meta">${escHtml(rec.date)} · ${escHtml(rec.reason)}</div>
+          <div class="submitted-text">${escHtml(Array.isArray(rec.items) ? rec.items.join("\n") : rec.items)}</div>
         </div>`).join("");
 
     let items = [];
