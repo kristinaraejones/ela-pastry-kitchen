@@ -780,3 +780,9 @@ body[data-view="parent"] .bk-stations-wrap .bk-section-head{margin-bottom:10px;}
 .bk-ds-n{flex:0 0 80px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--bk-muted);}
 .bk-ds-line{font-size:18px;line-height:1.6;}
 .bk-ds-ctx{color:var(--bk-muted);font-size:15px;}
+
+/* Possessive pronoun doing an adjective's job: counted correct, flagged to discuss */
+.bk .tag-review-item.pos-ok-note{background:#E7F4EA;border-color:#B9DCC2;}
+.bk-talk ul{margin:0 0 8px;padding-left:20px;}
+.bk-talk p{margin:0 0 8px;}
+.bk-talk-done{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#2E6B3E;}

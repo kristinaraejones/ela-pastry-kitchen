@@ -1499,7 +1499,7 @@ function regradeLegacyDictation() {
         const ts = state[key].tasks[t.id];
         if (!ts || !ts.done || !ts.labels) return;
         let ok = 0, total = 0;
-        if (t.type === "pos-tagger") { total = t.answers.length; t.answers.forEach((ans, i) => { if (ts.labels[i] === ans) ok++; }); }
+        if (t.type === "pos-tagger") { total = t.answers.length; t.answers.forEach((ans, i) => { if (posLabelOk(t, i, ts.labels[i])) ok++; }); }
         else { total = t.targets.length; t.targets.forEach(tg => { if (ts.labels[tg.index] === conceptAnswerText(tg, t.options)) ok++; }); }
         const freshScore = ok + "/" + total;
         if (ts.score !== freshScore) { ts.score = freshScore; persistTask(key, t.id); }
@@ -1663,12 +1663,67 @@ function selectPos(key, id, idx, option) {
   posPopupOpen = null;
   render();
 }
+// Michael Clay Thompson: a word's part of speech is the job it does in the
+// sentence. A possessive pronoun right before a noun ("her sister") is doing
+// an adjective's job. The answer keys are mixed (most say Pronoun, a few say
+// Adjective), so EITHER label gets full credit there. When she says "Pronoun",
+// it's flagged for Mom to talk through, since Adjective is the MCT answer.
+// Object / stand-alone uses ("cheered for her", "whose it was") still need Pronoun.
+const POSSESSIVE_DETERMINERS = ["my", "your", "his", "her", "its", "our", "their", "whose"];
+const POS_ARTICLES = ["a", "an", "the"];
+function posBareWord(w) { return String(w || "").toLowerCase().replace(/[^a-z'\u2019]/g, ""); }
+function isPossessiveBeforeNoun(t, i) {
+  if (!t || !t.sentence || !t.answers) return false;
+  const word = t.sentence[i];
+  if (!POSSESSIVE_DETERMINERS.includes(posBareWord(word))) return false;
+  if (/[,.;:!?]$/.test(word)) return false; // nothing follows it in its phrase
+  const key = t.answers[i];
+  if (key !== "Pronoun" && key !== "Adjective") return false;
+  if (/object/i.test((t.explanations && t.explanations[i]) || "")) return false;
+  // Walk through describing words until we hit the noun it belongs to.
+  for (let j = i + 1; j < t.sentence.length; j++) {
+    const a = t.answers[j];
+    if (a === "Noun") return true;
+    if (a !== "Adjective" || POS_ARTICLES.includes(posBareWord(t.sentence[j]))) return false;
+    if (/[,.;:!?]$/.test(t.sentence[j])) return false;
+  }
+  return false;
+}
+function isPossessivePronounAsAdj(t, i, label) { return label === "Pronoun" && isPossessiveBeforeNoun(t, i); }
+function posLabelOk(t, i, label) {
+  if (label === t.answers[i]) return true;
+  return (label === "Pronoun" || label === "Adjective") && isPossessiveBeforeNoun(t, i);
+}
+function posDiscussItems(t, s) {
+  if (!t || t.type !== "pos-tagger" || !s || !s.done || !s.labels) return [];
+  return t.sentence.map((w, i) => i).filter(i => isPossessivePronounAsAdj(t, i, s.labels[i]));
+}
+function posNeedsDiscussion(t, s) { return posDiscussItems(t, s).length > 0 && !(s.answers && s.answers.posDiscussed); }
+function markPosDiscussed(key, id) {
+  const s = state[key].tasks[id];
+  s.answers = Object.assign({}, s.answers, { posDiscussed: true });
+  persistTask(key, id);
+  render();
+}
+// The words from the possessive through the noun it belongs to: "her smiling little sister".
+function posPossessivePhrase(t, i) {
+  const clean = w => String(w || "").replace(/[,.;:!?]+$/, "");
+  let j = i + 1;
+  while (j < t.sentence.length && t.answers[j] !== "Noun") j++;
+  return { word: clean(t.sentence[i]), noun: clean(t.sentence[j]), phrase: t.sentence.slice(i, j + 1).map(clean).join(" ") };
+}
+function posPossessiveKidNote(t, i) {
+  const p = posPossessivePhrase(t, i);
+  const w = escHtml(p.word), n = escHtml(p.noun || "noun");
+  return `<b>${w}</b> — <b>Pronoun</b> counts! "${w}" is a pronoun word, but here it's doing an <b>adjective's job</b>: it tells <i>whose</i> ${n}. Mom will chat with you about it.`;
+}
+
 function checkPosTagging(key, id) {
   const t = DATA[key].tasks.find(x => x.id === id);
   const s = state[key].tasks[id];
   let correct = 0;
   s.labels.forEach((l, i) => {
-    const wasCorrect = l === t.answers[i];
+    const wasCorrect = posLabelOk(t, i, l);
     if (wasCorrect) correct++;
     logGradedAnswer(key, { word: t.sentence[i], question: "Part of speech", given: l, correct: t.answers[i], wasCorrect });
   });
@@ -2213,8 +2268,9 @@ function taskBodyHTML(key, t) {
       const label = s.labels[i];
       let cls = "", shownLabel = label;
       if (s.done) {
-        cls = label === t.answers[i] ? "correct" : "incorrect";
-        if (label !== t.answers[i]) shownLabel = `${label || "—"} → ${t.answers[i]}`;
+        const ok = posLabelOk(t, i, label);
+        cls = ok ? "correct" : "incorrect";
+        if (!ok) shownLabel = `${label || "—"} → ${t.answers[i]}`;
       }
       const popupOpen = !s.done && posPopupOpen && posPopupOpen.key === key && posPopupOpen.id === t.id && posPopupOpen.idx === i;
       inner += `<div class="word-slot ${popupOpen ? "active-word" : ""}" onclick="${s.done ? "" : `openPosPopup('${key}','${t.id}',${i})`}">
@@ -2225,9 +2281,10 @@ function taskBodyHTML(key, t) {
     });
     inner += `</div>${openTray}`;
     if (s.done) {
-      const misses = t.sentence.map((w, i) => i).filter(i => s.labels[i] !== t.answers[i]);
-      if (misses.length) {
-        inner += `<div class="tag-review">${misses.map(i => `<div class="tag-review-item"><b>${t.sentence[i]}</b> — you said ${s.labels[i] || "nothing"}, it's actually <b>${t.answers[i]}</b>. ${posWhyHTML(t.sentence[i], s.labels[i], t.answers[i], t.explanations[i])}</div>`).join("")}</div>`;
+      const misses = t.sentence.map((w, i) => i).filter(i => !posLabelOk(t, i, s.labels[i]));
+      const possessives = posDiscussItems(t, s);
+      if (misses.length || possessives.length) {
+        inner += `<div class="tag-review">${possessives.map(i => `<div class="tag-review-item pos-ok-note">${posPossessiveKidNote(t, i)}</div>`).join("")}${misses.map(i => `<div class="tag-review-item"><b>${t.sentence[i]}</b> — you said ${s.labels[i] || "nothing"}, it's actually <b>${t.answers[i]}</b>. ${posWhyHTML(t.sentence[i], s.labels[i], t.answers[i], t.explanations[i])}</div>`).join("")}</div>`;
       }
       inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {

@@ -180,6 +180,31 @@ function bkNeedsGradeItems() {
   }));
   return items;
 }
+// Possessive pronouns she labeled "Pronoun" where the key says Adjective
+// (full credit, but worth a quick talk — see isPossessivePronounAsAdj in app.js).
+function bkTalkAboutItems() {
+  const items = [];
+  Object.keys(DATA).forEach(key => DATA[key].tasks.forEach(t => {
+    const s = state[key].tasks[t.id];
+    if (posNeedsDiscussion(t, s)) items.push({ key, t, s, why: "Talk about together" });
+  }));
+  return items;
+}
+function bkTalkAboutBlock(key, t, s) {
+  const idx = posDiscussItems(t, s);
+  if (!idx.length) return "";
+  const name = CHILD_META[currentChild].name;
+  const list = idx.map(i => { const p = posPossessivePhrase(t, i); return `<li><b>${escHtml(p.word)}</b> in “${escHtml(p.phrase)}” — she said <b>Pronoun</b>. Counted correct; <b>Adjective</b> is the MCT answer here.</li>`; }).join("");
+  const fp = posPossessivePhrase(t, idx[0]), w = escHtml(fp.word), n = escHtml(fp.noun);
+  const done = s.answers && s.answers.posDiscussed;
+  return `<div class="bk-block bk-teach bk-talk"><div class="bk-block-top"><span class="bk-block-label">${bkIcon("bulb", 16)}Talk About Together</span><span class="bk-only">${bkIcon("eyeOff", 14)}Only you see this</span></div><div class="bk-block-body">
+    <ul>${list}</ul>
+    <p><b>Why it counts:</b> In Michael Clay Thompson, a word’s part of speech is the job it does in the sentence. “${w}” is a pronoun word, but here it’s doing an adjective’s job. Full credit for either label at this level. By Grammar Town, expect “Adjective” without a prompt.</p>
+    <p><b>What to say:</b> “You’re right that ‘${w}’ is a pronoun word. But what is it doing here? It’s pointing at ‘${n}’ and telling us whose ${n}. Words that describe nouns are doing the adjective job. So here it’s a pronoun working as an adjective.”</p>
+    <p><b>Quick test for her:</b> Does a noun come right after it? Then it’s doing the adjective job (<i>her sister</i>). Standing alone? Then it’s a pronoun (<i>I hugged her</i>, <i>the book is hers</i>).</p>
+    ${done ? `<div class="bk-talk-done">${bkIcon("check", 14)} Discussed with ${name}</div>` : `<div class="bk-actions"><button class="bk-btn primary" onclick="markPosDiscussed('${key}','${t.id}')">${bkIcon("check", 16)}We talked about it</button></div>`}
+  </div></div>`;
+}
 function bkSentBackItems() {
   const items = [];
   Object.keys(DATA).forEach(key => activeTasks(key).forEach(t => {
@@ -253,13 +278,15 @@ function bkDictationRowsHTML(key, t) {
 
 function bkQueueHTML() {
   const name = CHILD_META[currentChild].name;
-  const needs = bkNeedsGradeItems(), sent = bkSentBackItems(), auto = bkAutoScoredItems(parentNavWeek);
+  const needs = bkNeedsGradeItems(), sent = bkSentBackItems(), auto = bkAutoScoredItems(parentNavWeek), talk = bkTalkAboutItems();
   const row = (it, icon, extra) => `<button class="bk-q-item" onclick="jumpToReview('${it.key}','${it.t.id}',${Number(it.t.week_number) || 1})">
       ${icon}<span class="bk-q-text"><span class="bk-q-subj">${DATA[it.key].name}${it.why ? ` · ${it.why}` : ""}</span><span class="bk-q-label">${bkTitle(it.t.label)}</span></span>${extra || ""}</button>`;
   const doneIco = `<span class="bk-q-dot solid">${bkIcon("check", 11)}</span>`;
   return `<h2>Waiting On You</h2>
     <div class="bk-q-group"><div class="bk-q-head">Needs your review or grade · ${needs.length}</div>
       ${needs.length ? needs.map(it => row(it, `<span class="bk-q-dot hollow"></span>`)).join("") : `<div class="bk-q-empty">${bkIcon("check", 16)}All caught up</div>`}</div>
+    ${talk.length ? `<div class="bk-q-group"><div class="bk-q-head">To talk about together · ${talk.length}</div>
+      ${talk.map(it => row(it, `<span class="bk-q-ico note">${bkIcon("bulb", 17)}</span>`)).join("")}</div>` : ""}
     <div class="bk-q-group"><div class="bk-q-head">Sent back · waiting on ${name} · ${sent.length}</div>
       ${sent.length ? sent.map(it => row(it, `<span class="bk-q-ico note">${bkIcon("timer", 17)}</span>`)).join("") : `<div class="bk-q-empty">${bkIcon("check", 16)}Nothing sent back</div>`}</div>
     <div class="bk-q-group"><div class="bk-q-head">Scored in Week ${parentNavWeek}</div>
@@ -671,6 +698,7 @@ window.renderPastTaskReport = function renderPastTaskReport(key, t, s) {
     if (s.done && AUTO_GRADED_TYPES.includes(t.type)) {
       const work = taskBodyHTML(key, t).replace('class="task-body ', 'class="task-body open ');
       body += `<div class="bk-block bk-answer bk-work"><div class="bk-block-top"><span class="bk-block-label"><span class="bk-initial">${name[0]}</span>${name}’s answers</span></div><div class="bk-block-body">${work}</div></div>`;
+      body += bkTalkAboutBlock(key, t, s);
     } else if (t.type !== "graded-dictation") {
       body += bkQuestionBlock("What she saw", bkDeEmoji(renderTaskContent(t)));
     }
