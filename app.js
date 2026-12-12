@@ -1919,7 +1919,11 @@ const CONCEPT_DEFS = {
   Verb: "shows the action (or helps the action) in its clause, so it is a regular verb here",
   Gerund: "is an -ing verb form that names an activity, so it works as a noun",
   Participle: "is built from a verb but describes a noun, so it works as an adjective",
-  Infinitive: "is the verb after \"to\"; \"to\" and the verb work together as one verb form"
+  Infinitive: "is the verb after \"to\"; \"to\" and the verb work together as one verb form",
+  Preposition: "connects a noun or pronoun (its object) to the rest of the sentence. Ask \"___ what?\" right after it: if a noun answers, it's a preposition",
+  Adjective: "describes a noun: which one, what kind, or how many",
+  Adverb: "describes a verb, adjective, or adverb (how, when, where). It has no noun object after it",
+  Conjunction: "joins words or groups of words; \"until\" or \"before\" followed by a whole subject + verb is a conjunction"
 };
 function conceptWhyHTML(word, given, tg, options) {
   const expected = conceptAnswerText(tg, options);
@@ -2384,7 +2388,7 @@ function taskBodyHTML(key, t) {
     if (s.done) {
       const misses = t.targets.filter(tg => s.labels[tg.index] !== conceptAnswerText(tg, t.options));
       if (misses.length) {
-        inner += `<div class="tag-review">${misses.map(tg => `<div class="tag-review-item"><b>${t.sentence[tg.index]}</b> — you said ${s.labels[tg.index] || "nothing"}, it's actually <b>${conceptAnswerText(tg, t.options)}</b>. ${conceptWhyHTML(t.sentence[tg.index], s.labels[tg.index], tg, t.options) || tg.explanation || ""}</div>`).join("")}</div>`;
+        inner += `<div class="tag-review">${misses.map(tg => `<div class="tag-review-item"><b>${t.sentence[tg.index]}</b> — you said ${s.labels[tg.index] || "nothing"}, it's actually <b>${conceptAnswerText(tg, t.options)}</b>. ${t.showExplanations && tg.explanation ? `${tg.explanation} ` : ""}${conceptWhyHTML(t.sentence[tg.index], s.labels[tg.index], tg, t.options) || (t.showExplanations ? "" : tg.explanation || "")}</div>`).join("")}</div>`;
       }
       inner += `<div class="score-result ${s.score.split("/")[0] === s.score.split("/")[1] ? "pass" : "retry"}">Scored automatically: ${escHtml(s.score)}</div>`;
     } else {
