@@ -30,6 +30,13 @@
  *   - Level 3 phrase taggers from Week 7 include a third option, "Participial".
  *   - Spelling rows for Weeks 6–10 ARE included (15 rows, s6a–s10c) from AAS Level 7 Steps 12–16, plus a Homophone Watch-Out in each focus lesson.
  *   - Tasks ri3, ri4, ri5 carry a new optional content field refLink (salt article link) that the app renders once Claude Code adds support.
+ *   - Dec 14, 2026 patch (Kristi + Claude, Educational Plan project): merged in three parent-guide-only additions to the existing
+ *     Amari weeks (r8b, r9c, r10b sampleAnswer fields only — no change to any task Kenley sees): (1) a Van Helsing/Moreau allusion
+ *     note tied to Hotel Transylvania (which Kenley has seen) and The Island of Doctor Moreau; (2) an explicit RL.7.2 tag on the
+ *     r9c symbolism/theme seed; (3) a content heads-up ahead of the Ch. ~26 scene where a classmate uses a racially-coded slur
+ *     against Amari. If Weeks 7-10 have already been seeded to the Sheet before this patch runs, these three sampleAnswer edits
+ *     will need to be applied by hand to the existing rows (or via a small patch function, same pattern as runPatchWeeks3to5Lookback) —
+ *     re-running runSeedMonth2Weeks6to10() is a no-op once task ids already exist.
  */
 
 // ---------- Run-from-dropdown wrappers (no trailing underscore, so they show in the Apps Script Run list) ----------
@@ -1250,7 +1257,7 @@ var MONTH2_WEEKS_6_TO_10 = [
   "label": "Comparing A Character",
   "content": {
    "prompt": "Find a simile or metaphor the author uses to describe a character. Copy it exactly. In 3–4 complete sentences, tell what it suggests about that character that a plain description wouldn't, and whether you think it's a good comparison for that character — why or why not?",
-   "sampleAnswer": "Parent guide: look for an exact quote, a correct label (simile vs. metaphor), and an effect — what trait or feeling the comparison adds. Push for the opinion piece ('good comparison because…') — that is the analysis. Amari-specific: good candidates are how the author describes Amari, her roommate Elsie, the Van Helsing twins (Lara and Dylan), or a Bureau official. Spoiler for you only: one of these characters is not what he seems, so a description that sounds friendly now may sound different on a re-read in Week 10. Don't hint at it."
+   "sampleAnswer": "Parent guide: look for an exact quote, a correct label (simile vs. metaphor), and an effect — what trait or feeling the comparison adds. Push for the opinion piece ('good comparison because…') — that is the analysis. Amari-specific: good candidates are how the author describes Amari, her roommate Elsie, the Van Helsing twins (Lara and Dylan), or a Bureau official. Spoiler for you only: one of these characters is not what he seems, so a description that sounds friendly now may sound different on a re-read in Week 10. Don't hint at it. Name note for you (not necessarily for her): 'Van Helsing' nods to the vampire-hunter from Dracula — she may actually know this one from Hotel Transylvania, where Van Helsing hunts Dracula across generations, so it's worth asking if she places it herself before explaining. 'Moreau,' the imprisoned villain behind the Night Brothers, nods to the mad scientist in H.G. Wells's The Island of Doctor Moreau, who experiments on living things in pursuit of power — she's unlikely to know that one, so a quick one-line explanation is enough if it comes up."
   }
  },
  {
@@ -1770,7 +1777,7 @@ var MONTH2_WEEKS_6_TO_10 = [
   "label": "A Picture That Keeps Coming Back",
   "content": {
    "prompt": "Has the author described the same kind of image, object, color, or place more than once? Describe what keeps coming back, find at least TWO places it shows up, and tell what feeling or idea it seems to carry each time. If you can't find one, pick the image you remember most from the book so far and tell why it stuck with you.",
-   "sampleAnswer": "Parent guide: this is an early seed for the Symbolism & Theme lens (Book 5). Don't introduce the word 'symbol' unless she uses it; if she notices a repeated image, just ask what it makes her think the book is 'really about.' Two specific examples beat one."
+   "sampleAnswer": "Parent guide: this is an early seed for the Symbolism & Theme lens (Book 5). Don't introduce the word 'symbol' unless she uses it; if she notices a repeated image, just ask what it makes her think the book is 'really about.' Two specific examples beat one. This also counts as early RL.7.2 work (central idea/theme development) — noticing what a book is 'really about' beyond plot is exactly that standard, so log this against RL.7.2 as well as the Symbolism & Theme seed."
   }
  },
  {
@@ -2254,7 +2261,7 @@ var MONTH2_WEEKS_6_TO_10 = [
   "label": "Capstone: The Best Image In The Book",
   "content": {
    "prompt": "Choose the single best image or comparison in the whole book — the one that would be on the poster if the book were a movie. Copy it exactly. In 4–5 complete sentences: what is it, which exact words create it, which sense or device is doing the work (imagery, simile, metaphor, personification), and why is it the best one?",
-   "sampleAnswer": "Parent guide: this is the month's mastery check for RL.7.4 (figurative and connotative meaning). Look for exact quoting, accurate naming of the device, and — most of all — an effect explained with specific words. A 'mastered' answer says why the choice of words mattered, not just that it was pretty. Amari-specific: her magic is illusion, which means making pictures people believe, so her illusion scenes are natural picks. Bonus if she notices that the author is doing with words what Amari does with magic."
+   "sampleAnswer": "Heads-up before this week: Ch. ~26 has a scene where a classmate publicly exposes Amari's school discipline record and calls her a racially-coded slur ('ghetto') in front of other students — it's the book's own point about prejudice, not gratuitous, but worth knowing is coming before she gets there. Parent guide: this is the month's mastery check for RL.7.4 (figurative and connotative meaning). Look for exact quoting, accurate naming of the device, and — most of all — an effect explained with specific words. A 'mastered' answer says why the choice of words mattered, not just that it was pretty. Amari-specific: her magic is illusion, which means making pictures people believe, so her illusion scenes are natural picks. Bonus if she notices that the author is doing with words what Amari does with magic."
   }
  },
  {
