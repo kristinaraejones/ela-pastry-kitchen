@@ -929,7 +929,7 @@ const SPOTS = {"cake": [[260, 138], [155, 232], [365, 232], [92, 338], [428, 338
 // untouched, and finishing a tree never advances them.
 const XMAS = {
   id: "xmas", name: "Christmas Magic",
-  kinds: ["ornRed", "ornBlue", "ornPink", "candycane", "gingerbread", "bell", "snowflake", "holly"],
+  kinds: ["ornRed", "ornBlue", "ornPink", "candycane", "gingerbread", "elf", "bell", "snowflake", "holly"],
   rares: ["goldstar", "goldorn"]
 };
 const XMAS_ALL = XMAS.kinds.concat(XMAS.rares);
@@ -944,11 +944,6 @@ const TREE_FROST = [
 ];
 function frostListFor(treat) { return treat === "tree" ? TREE_FROST : FROST; }
 function packById(id) { return PACKS.find(p => p.id === id) || (id === XMAS.id ? XMAS : PACKS[0]); }
-function inXmasSeason() {
-  const d = new Date(), m = d.getMonth(), day = d.getDate();
-  return m === 11 || (m === 0 && day <= 6);
-}
-function xmasOn() { return !!state.xmasForce || inXmasSeason(); }
 
 (function buildXmas() {
   const PL = "#5b3a6e";
@@ -991,6 +986,33 @@ function xmasOn() { return !!state.xmasForce || inXmasSeason(); }
       `<path d="${cane}" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path>` +
       `<path d="${cane}" fill="none" stroke="#e8474c" stroke-width="15" stroke-dasharray="7 9" stroke-linejoin="round"></path>` +
       `<path d="M58 84 V44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"></path>`) },
+    elf: { name: "Little Elf", size: 90, svg: svg(
+      // braids + pointy ears sit behind the face
+      `<ellipse cx="31" cy="60" rx="5.5" ry="11" fill="#8a5a3c" ${sk(2.4)} transform="rotate(8 31 60)"></ellipse><ellipse cx="69" cy="60" rx="5.5" ry="11" fill="#8a5a3c" ${sk(2.4)} transform="rotate(-8 69 60)"></ellipse>` +
+      `<circle cx="31" cy="70" r="3.4" fill="#e8474c" ${sk(1.8)}></circle><circle cx="69" cy="70" r="3.4" fill="#e8474c" ${sk(1.8)}></circle>` +
+      `<path d="M37 44 L22 36 L38 53 Z" fill="#ffd9bd" ${sk(2.6)}></path><path d="M63 44 L78 36 L62 53 Z" fill="#ffd9bd" ${sk(2.6)}></path>` +
+      // legs, stripey stockings and curly green shoes
+      `<rect x="38" y="82" width="9" height="11" rx="3" fill="#fff" ${sk(2.6)}></rect><rect x="53" y="82" width="9" height="11" rx="3" fill="#fff" ${sk(2.6)}></rect>` +
+      `<path d="M38.5 86 H46.5 M38.5 90 H46.5 M53.5 86 H61.5 M53.5 90 H61.5" fill="none" stroke="#e8474c" stroke-width="2.4"></path>` +
+      `<path d="M35 95 Q35 91 42 92 L48 93 Q48 98 40 98 Q35 98 31 95 Q31 92 35 95 Z" fill="#2e9e5b" ${sk(2.4)}></path><path d="M65 95 Q65 91 58 92 L52 93 Q52 98 60 98 Q65 98 69 95 Q69 92 65 95 Z" fill="#2e9e5b" ${sk(2.4)}></path>` +
+      // arms
+      `<path d="M39 64 L27 75" stroke="${PL}" stroke-width="11" stroke-linecap="round"></path><path d="M39 64 L27 75" stroke="#e8474c" stroke-width="6.5" stroke-linecap="round"></path>` +
+      `<path d="M61 64 L73 75" stroke="${PL}" stroke-width="11" stroke-linecap="round"></path><path d="M61 64 L73 75" stroke="#e8474c" stroke-width="6.5" stroke-linecap="round"></path>` +
+      `<circle cx="26" cy="77" r="4.4" fill="#ffd9bd" ${sk(2.2)}></circle><circle cx="74" cy="77" r="4.4" fill="#ffd9bd" ${sk(2.2)}></circle>` +
+      // red dress, belt and white hem
+      `<path d="M38 59 Q50 64 62 59 L71 82 Q50 88 29 82 Z" fill="#e8474c" ${sk(3)}></path>` +
+      `<path d="M35.5 73 Q50 78.5 64.5 73" fill="none" stroke="#2e9e5b" stroke-width="5" stroke-linecap="round"></path><rect x="46" y="72" width="8" height="7" rx="2" fill="#ffd54f" ${sk(1.8)}></rect>` +
+      `<path d="M29.5 80 Q50 87 70.5 80 L71.5 85 Q50 92 28.5 85 Z" fill="#fff" ${sk(2.4)}></path>` +
+      `<path d="M41 59 L50 67 L59 59" fill="#fff" ${sk(2.4)}></path>` +
+      // face
+      `<circle cx="50" cy="44" r="15.5" fill="#ffd9bd" ${sk(3)}></circle>` +
+      `<path d="M35 40 Q38 33 50 33 Q62 33 65 40 Q58 41 50 36 Q42 41 35 40 Z" fill="#8a5a3c" ${sk(2)}></path>` +
+      `<circle cx="44" cy="46" r="2.2" fill="${PL}"></circle><circle cx="56" cy="46" r="2.2" fill="${PL}"></circle>` +
+      `<circle cx="38.5" cy="51" r="3.2" fill="#ff9ec7" opacity=".85"></circle><circle cx="61.5" cy="51" r="3.2" fill="#ff9ec7" opacity=".85"></circle>` +
+      `<path d="M45 52 Q50 57 55 52" fill="none" ${sk(2)}></path>` +
+      // pointy red hat with a white brim and pompom
+      `<path d="M31 31 Q34 9 64 4 Q58 17 69 31 Z" fill="#e8474c" ${sk(3)}></path>` +
+      `<rect x="28" y="27" width="44" height="9" rx="4.5" fill="#fff" ${sk(3)}></rect><circle cx="64" cy="5" r="5" fill="#fff" ${sk(2.6)}></circle>`) },
     gingerbread: { name: "Gingerbread Buddy", size: 74, svg: svg(
       `<g fill="${PL}" stroke="${PL}" stroke-width="5.5" stroke-linejoin="round">${gb}</g><g fill="#d9964b">${gb}</g>` +
       `<path d="M19 38 V53 M81 38 V53 M32 88 H48 M52 88 H68" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"></path>` +
@@ -1071,9 +1093,11 @@ function ex(item) { return EXTRA[item.word] || {}; }
 
 // ---------- saved bakery state ----------
 function ensureBakery() {
-  const d = { treat: "cake", pack: "unicorn", unlocked: 1, frost: 0, placed: [], shelf: [], uid: 1, collected: {}, inProgress: false, treeUnlocked: false, prev: null };
+  const d = { treat: "cake", pack: "unicorn", unlocked: 1, frost: 0, placed: [], shelf: [], uid: 1, collected: {}, inProgress: false, treeUnlocked: true, prev: null };
   if (!state.bakery || typeof state.bakery !== "object") state.bakery = {};
   state.bakery = Object.assign(d, state.bakery);
+  // The Christmas tree cake is never locked: it is a treat option from the very first load.
+  state.bakery.treeUnlocked = true;
   if (typeof state.autoRead !== "boolean") state.autoRead = false;
   if (typeof state.wordsRight !== "number") state.wordsRight = 0;
   if (typeof state.bestStreak !== "number") state.bestStreak = 0;
@@ -1456,36 +1480,13 @@ function renderBakeCard() {
   const card = document.getElementById("qCard"); if (!card) return;
   const b = state.bakery;
   const s = bake.screen;
-  if (s === "start" && bake.xmasReveal) {
-    // The surprise gift was just opened: show the tree cake and let her start or save it for later.
-    card.innerHTML = `<div class="center">
-      <div class="new-badge">Surprise!</div>
-      <div class="xmas-reveal pop"><div class="treat-box">${treatSvg("tree", "#4caf6e", "#ffffff")}</div></div>
-      <h2 class="disp title">A Christmas tree cake!</h2>
-      <p class="lead">Answer words to open gifts. Every gift is an ornament to hang on your tree.</p>
-      <div class="card-foot"><button class="btn2" id="xmasLater">Maybe later</button><button class="btn" id="xmasGo">Decorate the tree!</button></div></div>`;
-    card.querySelector("#xmasGo").onclick = () => {
-      bake.xmasReveal = false; b.placed = []; b.inProgress = true; bake.unlockMsg = "";
-      saveState(); renderStage(); nextQuestion();
-    };
-    card.querySelector("#xmasLater").onclick = () => {
-      bake.xmasReveal = false;
-      const r = b.prev; selectTreat(r ? r.treat : "cake");
-      saveState(); renderBakeCard(); renderStage();
-    };
-    return;
-  }
   if (s === "start") {
     const welcome = bake.welcome ? `<div class="note-good">Day streak: ${state.dayStreak} day${state.dayStreak === 1 ? "" : "s"} in a row. Welcome back to the bakery!</div>` : "";
-    const surprise = xmasOn() && !b.treeUnlocked
-      ? `<div class="xmas-surprise"><button class="xmas-gift" id="xmasGift" aria-label="A surprise gift is waiting. Tap to open it!"><span class="wiggle">${giftSvg("#e8474c", "#ffd84d")}</span></button>
-          <div><b>Surprise!</b><p>A special gift is waiting for you. Tap it to open!</p></div></div>` : "";
-    const treats = b.treeUnlocked ? TREATS.concat([TREE_TREAT]) : TREATS;
-    const packs = b.treeUnlocked ? PACKS.concat([XMAS]) : PACKS;
+    const treats = TREATS.concat([TREE_TREAT]);
+    const packs = PACKS.concat([XMAS]);
     card.innerHTML = `
       <h2 class="disp title">What should we bake?</h2>
       ${bake.unlockMsg ? `<div class="note-good">New topping pack unlocked: ${esc(bake.unlockMsg)}!</div>` : welcome}
-      ${surprise}
       <div class="treat-pick ${b.treeUnlocked ? "five" : ""}">${treats.map(t => `<button class="treatbtn ${t.id === b.treat ? "on" : ""}" data-treat="${t.id}">${miniHtml(t.id === "tree" ? { treat: "tree", base: "#4caf6e", drip: "#ffffff", placed: [] } : { treat: t.id, base: "#ffe0ee", drip: "#ff8fbf", placed: [] })}<span>${t.name}</span></button>`).join("")}</div>
       <div class="label">Pick a topping pack</div>
       <div class="pack-pick">${packs.map((p, i) => {
@@ -1497,11 +1498,6 @@ function renderBakeCard() {
       }).join("")}</div>
       <div class="card-foot"><span class="small">${GOAL} right answers finish a treat. Every gift is a surprise, and some are rare!</span>
       <button class="btn" id="startBtn">Start baking!</button></div>`;
-    const gift = card.querySelector("#xmasGift");
-    if (gift) gift.onclick = () => {
-      b.treeUnlocked = true; selectTreat("tree"); bake.xmasReveal = true;
-      saveState(); celebrate(); renderBakeCard(); renderStage();
-    };
     card.querySelectorAll(".treatbtn").forEach(x => x.onclick = () => { selectTreat(x.dataset.treat); saveState(); renderBakeCard(); renderStage(); });
     card.querySelectorAll(".packbtn").forEach(x => x.onclick = () => { if (x.disabled) return; b.pack = x.dataset.pack; saveState(); renderBakeCard(); renderStage(); });
     card.querySelector("#startBtn").onclick = () => { b.placed = []; b.inProgress = true; bake.unlockMsg = ""; bake.welcome = false; saveState(); renderStage(); nextQuestion(); };
@@ -1637,9 +1633,6 @@ function renderShop() {
         <div class="box-section-title">Recent answers</div>
         <div class="parent-report">${recentAnswersHtml()}</div>
 
-        <label class="xmas-opt"><input type="checkbox" id="xmasForce" ${state.xmasForce ? "checked" : ""}>
-          Show the Christmas tree cake surprise now (it also shows up on its own from Dec 1 to Jan 6)</label>
-
         <label for="currentWeekInput">Or set her current week by hand:</label><br>
         <input type="number" id="currentWeekInput" min="1" max="36" value="${state.currentWeek}">
         <button class="settings-save-btn" id="saveWeekBtn">Save</button>
@@ -1652,7 +1645,6 @@ function renderShop() {
 
   const detailsEl = document.getElementById("parentSettingsDetails");
   detailsEl.addEventListener("toggle", () => { parentSettingsOpen = detailsEl.open; });
-  document.getElementById("xmasForce").addEventListener("change", (e) => { state.xmasForce = e.target.checked; saveState(); });
   document.getElementById("saveWeekBtn").addEventListener("click", () => {
     const input = document.getElementById("currentWeekInput");
     const week = Math.max(1, Math.min(36, parseInt(input.value, 10) || 1));
