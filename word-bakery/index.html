@@ -154,6 +154,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .xmas-reveal{width:min(62%,230px);margin:6px auto 0}
 .xmas-opt{display:flex;gap:8px;align-items:flex-start;margin:10px 0 12px;font-weight:700}
 .xmas-opt input{width:22px;height:22px;flex:none;margin-top:1px}
+.tree-finish{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tree-finish .lt{animation:lightblink 1.3s ease-in-out infinite}
+.tree-finish .lt.b{animation-delay:.65s}
+@keyframes lightblink{0%,100%{opacity:1}50%{opacity:.18}}
+.tree-finish .star-glow{transform-origin:260px 30px;animation:starpulse 1.6s ease-in-out infinite}
+@keyframes starpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.14);opacity:.8}}
 .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 4px rgba(120,160,220,.5);animation:snowfall linear infinite}
 @keyframes snowfall{from{transform:translate(0,0)}to{transform:translate(22px,640px)}}
@@ -1331,6 +1337,37 @@ function saveToShelf(name) {
 }
 
 // ---------- rendering helpers ----------
+// The finished Christmas tree: a gold star on top and strings of lights across the three tiers.
+// animated = true on the "treat is finished" screen (the lights blink in two alternating groups);
+// the copy kept in her display case is the same picture, held steady.
+function treeFinishSvg(animated) {
+  const PL = "#5b3a6e", cols = ["#e8474c", "#ffd84d", "#4f9be8", "#2e9e5b", "#ff7fb6"];
+  const swags = [[[180, 150], [260, 184], [340, 150]], [[140, 270], [260, 308], [380, 270]], [[95, 385], [260, 428], [425, 385]]];
+  const wires = [], bulbs = [];
+  let n = 0;
+  swags.forEach((sw, si) => {
+    const [p0, p1, p2] = sw, steps = 5 + si * 2;
+    wires.push('<path d="M' + p0 + " Q" + p1 + " " + p2 + '" fill="none" stroke="' + PL + '" stroke-width="3.4" stroke-linecap="round"></path>');
+    for (let i = 1; i < steps; i++) {
+      const t = i / steps, u = 1 - t;
+      const x = u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], y = u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1];
+      const c = cols[n % cols.length], cls = animated ? "lt" + (n % 2 ? " b" : "") : "";
+      bulbs.push('<g class="' + cls + '"><circle cx="' + x.toFixed(1) + '" cy="' + (y + 8).toFixed(1) + '" r="15" fill="' + c + '" opacity=".35"></circle>' +
+        '<ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 9).toFixed(1) + '" rx="7" ry="9" fill="' + c + '" stroke="' + PL + '" stroke-width="2.6"></ellipse>' +
+        '<ellipse cx="' + (x - 2.2).toFixed(1) + '" cy="' + (y + 6).toFixed(1) + '" rx="1.8" ry="2.6" fill="#fff" opacity=".85"></ellipse></g>');
+      n++;
+    }
+  });
+  const R = 27, r = 12, pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R;
+    pts.push((260 + rad * Math.cos(a)).toFixed(1) + "," + (31 + rad * Math.sin(a)).toFixed(1));
+  }
+  const star = '<g class="' + (animated ? "star-glow" : "") + '"><circle cx="260" cy="31" r="36" fill="#ffd54f" opacity=".3"></circle>' +
+    '<polygon points="' + pts.join(" ") + '" fill="#ffd54f" stroke="' + PL + '" stroke-width="4" stroke-linejoin="round"></polygon>' +
+    '<ellipse cx="253" cy="24" rx="4" ry="2.6" fill="#fff" opacity=".8" transform="rotate(-35 253 24)"></ellipse></g>';
+  return '<svg class="tree-finish" viewBox="0 0 520 520" aria-hidden="true">' + wires.join("") + bulbs.join("") + star + "</svg>";
+}
 function treatSvg(treat, base, drip) {
   if (!TREAT_SVG[treat]) return "";
   return TREAT_SVG[treat].split("__BASE__").join(base).split("__DRIP__").join(drip);
@@ -1358,15 +1395,17 @@ function renderSwatches() {
   }));
 }
 // Gentle snow behind the tree cake (hidden for anyone who asks for reduced motion).
-function syncSnow(isTree) {
+function syncSnow(isTree, heavy) {
   const stage = document.querySelector(".stage"); if (!stage) return;
   let sn = stage.querySelector(".snow");
   if (!isTree) { if (sn) sn.remove(); return; }
-  if (sn) return;
-  sn = document.createElement("div"); sn.className = "snow"; sn.setAttribute("aria-hidden", "true");
+  const count = heavy ? 55 : 18;
+  if (sn && +sn.dataset.n === count) return;   // a bigger snowfall once the tree is finished
+  if (sn) sn.remove();
+  sn = document.createElement("div"); sn.className = "snow"; sn.dataset.n = count; sn.setAttribute("aria-hidden", "true");
   let flakes = "";
-  for (let i = 0; i < 18; i++) {
-    const size = 5 + (i * 7) % 6, dur = 7 + (i * 5) % 7, delay = -((i * 3) % dur), left = (i * 53) % 100;
+  for (let i = 0; i < count; i++) {
+    const size = 5 + (i * 7) % (heavy ? 8 : 6), dur = 7 + (i * 5) % 7, delay = -((i * 3) % dur), left = (i * 53) % 100;
     flakes += `<i style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${delay}s"></i>`;
   }
   sn.innerHTML = flakes;
@@ -1379,7 +1418,7 @@ function topHtml(p, cls) {
   return `<div class="${cls}" data-uid="${p.uid || ""}" title="${esc(t.name)}" style="left:${((p.x - t.size / 2) / 5.2).toFixed(2)}%;top:${((p.y - t.size / 2) / 5.2).toFixed(2)}%;width:${s.toFixed(2)}%;height:${s.toFixed(2)}%">${t.svg}</div>`;
 }
 function miniHtml(entry) {
-  return `<div class="mini"><div class="treat-box">${treatSvg(entry.treat, entry.base, entry.drip)}${entry.placed.map(p => topHtml(p, "mtop")).join("")}</div></div>`;
+  return `<div class="mini"><div class="treat-box">${treatSvg(entry.treat, entry.base, entry.drip)}${entry.placed.map(p => topHtml(p, "mtop")).join("")}${entry.treat === "tree" && entry.placed.length ? treeFinishSvg(false) : ""}</div></div>`;
 }
 function giftSvg(c1, c2) {
   return `<svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
@@ -1430,8 +1469,9 @@ function renderBakeMode() {
 function renderStage() {
   const box = document.getElementById("treatBox"); if (!box) return;
   const b = state.bakery, fl = frostListFor(b.treat), f = fl[b.frost] || fl[0];
-  renderSwatches(); syncSnow(b.treat === "tree");
+  renderSwatches(); syncSnow(b.treat === "tree", bake.screen === "done");
   box.innerHTML = treatSvg(b.treat, f.base, f.drip) + b.placed.map(p => topHtml(p, "top" + (p.fresh ? " pop" : ""))).join("") +
+    (bake.screen === "done" && b.treat === "tree" ? treeFinishSvg(true) : "") +
     (bake.screen === "done" ? '<svg class="done-spark" viewBox="0 0 520 520" aria-hidden="true">' + DONE_SPARKS + "</svg>" : "");
   document.querySelectorAll(".sw").forEach(s => s.classList.toggle("on", +s.dataset.frost === b.frost));
   const pb = document.getElementById("packBadge"); if (pb) pb.textContent = packById(b.pack).name;
